@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>腺苷注射液剂量计算表（PCI围手术期应用）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f0f7ff;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e3f2fd;
+        }
+        h1 {
+            color: #1565c0;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #5c6bc0;
+            font-size: 18px;
+        }
+        .instructions {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .instructions h2 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .formula {
+            background-color: #bbdefb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 16px;
+        }
+        .input-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #1565c0;
+            font-size: 18px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #90caf9;
+            border-radius: 8px;
+            font-size: 18px;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            border-color: #1976d2;
+            outline: none;
+        }
+        .btn {
+            background: linear-gradient(to bottom, #1976d2, #0d47a1);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn:hover {
+            background: linear-gradient(to bottom, #1e88e5, #1565c0);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        .btn:active {
+            transform: translateY(2px);
+        }
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(to bottom, #e8f5e9, #c8e6c9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .result h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+        .result-item {
+            margin-bottom: 18px;
+            padding: 18px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            font-size: 18px;
+        }
+        .result-item span {
+            font-weight: bold;
+            color: #1b5e20;
+        }
+        .note {
+            margin-top: 25px;
+            font-size: 15px;
+            color: #616161;
+            text-align: center;
+            font-style: italic;
+        }
+        .concentration {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #ff8f00;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .subtitle {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>腺苷注射液剂量计算表</h1>
+            <div class="subtitle">PCI围手术期应用</div>
+        </header>
+        
+        <div class="instructions">
+            <h2>用药说明</h2>
+            <p><strong>用药剂量：</strong>50-70μg/kg/min</p>
+            <p><strong>用药时间：</strong>术前15min开始使用，持续3h</p>
+            
+            <div class="concentration">
+                腺苷浓度: 3mg/ml
+            </div>
+            
+            <h2>计算公式</h2>
+            <div class="formula">
+                输注速率(ml/h) = [ (0.05-0.07)mg/kg/min × 体重(kg) × 60 ] ÷ 3mg/ml
+            </div>
+            <div class="formula">
+                简化公式: 输注速率(ml/h) = (1-1.4) × 体重(kg)
+            </div>
+        </div>
+        
+        <div class="input-group">
+            <label for="weight">患者体重 (kg)</label>
+            <input type="number" id="weight" min="35" max="150" placeholder="请输入35-150之间的数值">
+        </div>
+        
+        <button class="btn" onclick="calculate()">开始计算</button>
+        
+        <div id="result" class="result">
+            <h2>计算结果</h2>
+            <div class="result-item">
+                推荐泵入速度: <span id="pumpSpeed"></span> ml/h
+            </div>
+            <div class="result-item">
+                用药总量: <span id="totalAmount"></span> ml
+            </div>
+        </div>
+        
+        <div class="note">
+            *本用量测算仅供专业人士参考，详细内容参见药品说明书
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            // 获取用户输入的体重
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            // 验证输入有效性
+            if (isNaN(weight) || weight < 35 || weight > 150) {
+                alert('请输入有效的体重值（35-150kg）');
+                return;
+            }
+            
+            // 计算泵入速度范围 (ml/h)
+            const minPumpSpeed = (1 * weight).toFixed(1);
+            const maxPumpSpeed = (1.4 * weight).toFixed(1);
+            
+            // 计算用药总量范围 (ml) - 持续3小时
+            const minTotalAmount = (minPumpSpeed * 3).toFixed(1);
+            const maxTotalAmount = (maxPumpSpeed * 3).toFixed(1);
+            
+            // 显示结果
+            document.getElementById('pumpSpeed').textContent = `${minPumpSpeed} - ${maxPumpSpeed}`;
+            document.getElementById('totalAmount').textContent = `${minTotalAmount} - ${maxTotalAmount}`;
+            
+            // 显示结果区域
+            document.getElementById('result').style.display = 'block';
+            
+            // 平滑滚动到结果区域
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 允许用户按Enter键触发计算
+        document.getElementById('weight').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+    </script>
+</body>
+</html>
